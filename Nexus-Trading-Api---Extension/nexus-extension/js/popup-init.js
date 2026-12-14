@@ -1,0 +1,2 @@
+document.getElementById('btn-docs')?.addEventListener('click',()=>{chrome.tabs.create({url:'https://nexus-aio.com/docs.html'})});
+document.getElementById('btn-privacy')?.addEventListener('click',()=>{chrome.tabs.create({url:'https://nexus-aio.com/privacy-policy.html'})});

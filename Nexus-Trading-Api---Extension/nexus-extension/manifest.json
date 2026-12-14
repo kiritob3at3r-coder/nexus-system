@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "NEXUS Trading",
+  "version": "2.2.0",
+  "description": "Quantum Trading Interface - Professional DeFi trading with real-time price detection",
+  "homepage_url": "https://nexus-aio.com",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "identity"
+  ],
+  "oauth2": {
+    "client_id": "427443661281-h89hb0t9b007ki4imr15ies64guauhj7.apps.googleusercontent.com",
+    "scopes": [
+      "openid",
+      "email",
+      "profile"
+    ]
+  },
+  "host_permissions": [
+    "https://nexus-aio.com/trading/*",
+    "https://dexscreener.com/*",
+    "https://api.dexscreener.com/*",
+    "https://gmgn.ai/*",
+    "https://four.meme/*",
+    "https://www.dextools.io/*",
+    "https://birdeye.so/*",
+    "https://www.defined.fi/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://dexscreener.com/*", "https://gmgn.ai/*", "https://four.meme/*", "https://www.dextools.io/*", "https://birdeye.so/*", "https://www.defined.fi/*"],
+      "js": ["js/content-script.js"],
+      "all_frames": false,
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html", "js/app.js", "js/api.js", "js/crypto.js", "js/signing.js", "js/tx-signer.js", "js/storage.js", "js/ethers.umd.min.js", "js/floating-panel.js", "js/dexscreener.js", "js/popup-init.js", "css/style.css", "css/floating-panel.css"],
+      "matches": ["https://dexscreener.com/*", "https://gmgn.ai/*", "https://four.meme/*", "https://www.dextools.io/*", "https://birdeye.so/*", "https://www.defined.fi/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NEXUS Trading",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

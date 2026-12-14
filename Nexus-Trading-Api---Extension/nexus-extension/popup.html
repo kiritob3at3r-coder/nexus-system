@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/floating-panel.css">
+</head>
+<body>
+  <!-- Floating Panel Header -->
+  <div id="floating-header" class="floating-header">
+    <div class="header-drag-handle">
+      <div class="logo-mark"></div>
+      <span class="header-title">NEXUS</span>
+    </div>
+    <div class="header-controls">
+      <button id="btn-docs" class="panel-control-btn" title="Documentation">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+      <button id="btn-privacy" class="panel-control-btn" title="Privacy Policy">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+      <button id="btn-transparency" class="panel-control-btn" title="Opacity">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button id="btn-close-panel" class="panel-control-btn close-btn" title="Minimize">
+        <svg width="12" height="2" viewBox="0 0 12 2" fill="currentColor"><rect width="12" height="2" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- LOADING -->
+    <div id="screen-loading" class="screen active">
+      <div class="loader-container">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring delay-1"></div>
+        <div class="pulse-ring delay-2"></div>
+        <div class="loader-core"></div>
+      </div>
+    </div>
+
+    <!-- UPDATE REQUIRED -->
+    <div id="screen-update-required" class="screen">
+      <div class="update-container">
+        <div class="update-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <h2>Update Required</h2>
+        <p class="update-message">A new version of NEXUS is available with critical updates.</p>
+        <div class="version-info">
+          <span class="current-version">Current: v2.1.0</span>
+          <span class="required-version">Required: v2.2.0</span>
+        </div>
+        <button class="btn-primary download-update-btn">
+          <span>Download Update</span>
+          <div class="btn-glow"></div>
+        </button>
+        <p class="update-note">Please update to continue using NEXUS Trading.</p>
+      </div>
+    </div>
+
+    <!-- MAINTENANCE -->
+    <div id="screen-maintenance" class="screen">
+      <div class="maintenance-container">
+        <div class="maintenance-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <h2>Under Maintenance</h2>
+        <p class="maintenance-message">We're performing scheduled maintenance. Please check back shortly.</p>
+        <button class="btn-secondary" onclick="location.reload()">
+          <span>Refresh</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LOGIN/SIGNUP -->
+    <div id="screen-auth" class="screen">
+      <div class="auth-container">
+        <div class="auth-brand">
+          <div class="brand-icon">
+            <div class="hex-outer"></div>
+            <div class="hex-inner"></div>
+          </div>
+          <h1>NEXUS</h1>
+          <p class="tagline">Quantum Trading Interface</p>
+        </div>
+        
+        <div id="auth-tabs-container" class="auth-tabs">
+          <button id="tab-login" class="auth-tab active">
+            <span class="tab-indicator"></span>
+            Login
+          </button>
+          <button id="tab-signup" class="auth-tab">
+            <span class="tab-indicator"></span>
+            Sign Up
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" class="auth-form">
+          <div class="input-group">
+            <input type="email" id="login-email" placeholder=" " required>
+            <label>Email</label>
+            <div class="input-line"></div>
+          </div>
+          <div class="input-group">
+            <input type="password" id="login-password" placeholder=" " required>
+            <label>Password</label>
+            <div class="input-line"></div>
+          </div>
+          <button type="submit" class="btn-primary">
+            <span>INITIALIZE</span>
+            <div class="btn-glow"></div>
+          </button>
+          <div id="error-login" class="error"></div>
+          <div class="auth-divider"><span>OR</span></div>
+          <button type="button" id="btn-google-login" class="btn-google">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="form-signup" class="auth-form" style="display: none;">
+          <div class="input-group">
+            <input type="text" id="signup-username" placeholder=" " required>
+            <label>Username</label>
+            <div class="input-line"></div>
+          </div>
+          <div class="input-group">
+            <input type="email" id="signup-email" placeholder=" " required>
+            <label>Email</label>
+            <div class="input-line"></div>
+          </div>
+          <div class="input-group">
+            <input type="password" id="signup-password" placeholder=" " required>
+            <label>Password</label>
+            <div class="input-line"></div>
+          </div>
+          <div class="input-group">
+            <input type="password" id="signup-confirm" placeholder=" " required>
+            <label>Confirm</label>
+            <div class="input-line"></div>
+          </div>
+          <button type="submit" class="btn-primary">
+            <span>CREATE ACCOUNT</span>
+            <div class="btn-glow"></div>
+          </button>
+          <div id="error-signup" class="error"></div>
+          <div class="auth-divider"><span>OR</span></div>
+          <button type="button" id="btn-google-signup" class="btn-google">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+        </form>
+
+        <!-- 2FA VERIFICATION -->
+        <form id="form-2fa" class="auth-form" style="display: none;">
+          <button type="button" id="btn-back-2fa" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <div class="twofa-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h3>Verification Code</h3>
+          <p class="twofa-desc">Enter code from authenticator</p>
+          <div class="code-input-container">
+            <input type="text" id="twofa-code" placeholder="000000" maxlength="6" inputmode="numeric" required>
+          </div>
+          <button type="submit" class="btn-primary">
+            <span>VERIFY</span>
+            <div class="btn-glow"></div>
+          </button>
+          <div id="error-2fa" class="error"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SET PASSWORD (for new Google OAuth users) -->
+    <div id="screen-set-password" class="screen">
+      <div class="auth-container">
+        <div class="auth-brand">
+          <div class="brand-icon">
+            <div class="hex-outer"></div>
+            <div class="hex-inner"></div>
+          </div>
+          <h1>NEXUS</h1>
+          <p class="tagline">Secure Your Account</p>
+        </div>
+
+        <form id="form-set-password" class="auth-form">
+          <div class="set-password-info">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            <p>Create a password to secure your wallets and enable all features.</p>
+          </div>
+          <div class="input-group">
+            <input type="password" id="set-password" placeholder=" " required>
+            <label>Password</label>
+            <div class="input-line"></div>
+          </div>
+          <div class="input-group">
+            <input type="password" id="set-password-confirm" placeholder=" " required>
+            <label>Confirm Password</label>
+            <div class="input-line"></div>
+          </div>
+          <p class="password-hint">Min 8 chars with uppercase, lowercase, and number</p>
+          <button type="submit" class="btn-primary">
+            <span>SET PASSWORD</span>
+            <div class="btn-glow"></div>
+          </button>
+          <div id="error-set-password" class="error"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- UNLOCK (for returning Google OAuth users) -->
+    <div id="screen-unlock" class="screen">
+      <div class="auth-container">
+        <div class="auth-brand">
+          <div class="brand-icon">
+            <div class="hex-outer"></div>
+            <div class="hex-inner"></div>
+          </div>
+          <h1>NEXUS</h1>
+          <p class="tagline">Welcome Back</p>
+        </div>
+
+        <form id="form-unlock" class="auth-form">
+          <div class="set-password-info">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            <p>Enter your password to unlock your wallets.</p>
+          </div>
+          <div class="input-group">
+            <input type="password" id="unlock-password" placeholder=" " required>
+            <label>Password</label>
+            <div class="input-line"></div>
+          </div>
+          <button type="submit" class="btn-primary">
+            <span>UNLOCK</span>
+            <div class="btn-glow"></div>
+          </button>
+          <div id="error-unlock" class="error"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="screen-dashboard" class="screen">
+      <!-- Ultra-compact header -->
+      <div class="dashboard-header">
+        <div class="header-left">
+          <div class="status-dot"></div>
+          <span class="network-label" id="network-status">ONLINE</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-refresh" class="action-btn" title="Refresh">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          </button>
+          <button id="btn-ai-chat" class="action-btn ai-btn" title="Grok AI Analysis" style="display: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/><path d="M9 18h6"/></svg>
+          </button>
+          <button id="btn-orders" class="action-btn" title="Orders" style="position:relative;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+            <span id="orders-active-badge" class="orders-active-badge" style="display:none;">0</span>
+          </button>
+          <button id="btn-gas" class="action-btn" title="Gas Settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V4a2 2 0 012-2h8a2 2 0 012 2v18"/><path d="M15 10h2a2 2 0 012 2v3a2 2 0 002 2v0a2 2 0 002-2V8l-3-4"/><path d="M3 22h12"/><path d="M7 10h4"/></svg>
+          </button>
+          <button id="btn-settings" class="action-btn" title="Settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </button>
+          <button id="btn-profile" class="action-btn" title="Profile">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button id="btn-logout" class="action-btn logout" title="Logout">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Wallet & Chain Row -->
+      <div class="control-row">
+        <div class="select-wrapper">
+          <select id="select-wallet" class="compact-select">
+            <option value="">Wallet...</option>
+          </select>
+          <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div class="select-wrapper">
+          <select id="select-chain" class="compact-select">
+            <option value="">Chain...</option>
+            <option value="ethereum">ETH</option>
+            <option value="base">BASE</option>
+            <option value="arbitrum">ARB</option>
+            <option value="polygon">POLY</option>
+            <option value="avalanche">AVAX</option>
+            <option value="bsc">BSC</option>
+            <option value="solana">SOL</option>
+          </select>
+          <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <button id="btn-portfolio" class="icon-only-btn" title="Portfolio">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        </button>
+        <button id="btn-manage-wallets" class="icon-only-btn" title="Manage Wallets">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H3a2 2 0 00-2 2v12a2 2 0 002 2h18a2 2 0 002-2V6a2 2 0 00-2-2z"/><path d="M16 12a2 2 0 100-4 2 2 0 000 4z"/></svg>
+        </button>
+      </div>
+
+      <!-- Solana PumpPortal Notice -->
+      <div id="solana-api-notice" class="chain-api-notice" style="display: none;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>Solana via PumpPortal API (+0.5% fee)</span>
+      </div>
+
+      <!-- Balance Strip -->
+      <div class="balance-strip">
+        <div class="balance-item">
+          <span class="bal-label" id="balance-token-label">ETH</span>
+          <span class="bal-value" id="balance-native">0.0000</span>
+        </div>
+        <div class="balance-sep"></div>
+        <div class="balance-item">
+          <span class="bal-label">USD</span>
+          <span class="bal-value accent" id="balance-total">$0.00</span>
+        </div>
+        <div class="balance-sep"></div>
+        <div class="slippage-inline">
+          <span class="slip-label">SLIP</span>
+          <input type="number" id="slippage" value="1" step="0.1" min="0.1" max="50">
+          <span class="slip-unit">%</span>
+        </div>
+      </div>
+
+      <!-- Trading Form -->
+      <form id="form-trading" class="trading-form">
+        <!-- Contract Input -->
+        <div class="contract-section">
+          <button type="button" id="btn-expand-contract" class="contract-toggle">
+            <svg class="toggle-icon" width="12" height="12" viewBox="0 0 12 12"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <span>Contract Address</span>
+          </button>
+          <div id="contract-input-container" class="contract-input" style="display: none;">
+            <input type="text" id="contract-address" placeholder="0x..." required>
+            <div class="token-info">
+              <span id="chain-detected" style="display: none;">Chain: --</span>
+              <span id="token-name" style="display: none;">Token: --</span>
+            </div>
+          </div>
+          <input type="hidden" id="hidden-pair-address">
+          <input type="hidden" id="hidden-base-token-address">
+          <input type="hidden" id="hidden-quote-token-address">
+          <input type="hidden" id="hidden-price-native">
+          <input type="hidden" id="hidden-token-decimals">
+        </div>
+
+        <!-- BUY Section -->
+        <div class="trade-section buy">
+          <div class="trade-input-row">
+            <input type="number" id="buy-amount" placeholder="0.00" step="0.001">
+            <button type="button" id="btn-buy" class="trade-exec-btn buy">BUY</button>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="quick-btn buy-btn" data-amount="0.1">0.1</button>
+            <button type="button" class="quick-btn buy-btn" data-amount="0.5">0.5</button>
+            <button type="button" class="quick-btn buy-btn" data-amount="1">1</button>
+            <button type="button" class="quick-btn buy-btn" data-amount="2">2</button>
+            <button type="button" class="quick-btn buy-btn" data-amount="3">3</button>
+            <button type="button" class="quick-btn buy-btn" data-amount="4">4</button>
+            <button type="button" class="quick-btn buy-btn" data-amount="5">5</button>
+            <button type="button" class="quick-btn buy-btn" data-amount="6">6</button>
+          </div>
+          <div id="buy-preview" class="preview" style="display: none;">
+            <span id="buy-expected">--</span>
+          </div>
+          <div id="error-buy" class="error"></div>
+        </div>
+
+        <!-- SELL Section -->
+        <div class="trade-section sell">
+          <div class="sell-balance-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px;">
+            <span style="color: var(--text-muted);">Token Balance:</span>
+            <span id="token-balance" style="color: var(--accent); font-weight: 500;">-- --</span>
+            <span id="token-balance-value" style="display: none;">0</span>
+          </div>
+          <div class="trade-input-row">
+            <input type="number" id="sell-percent" placeholder="%" min="1" max="100" step="1">
+            <button type="button" id="btn-sell" class="trade-exec-btn sell">SELL</button>
+          </div>
+          <div class="quick-grid four">
+            <button type="button" class="quick-btn sell-btn" data-percent="10">10%</button>
+            <button type="button" class="quick-btn sell-btn" data-percent="25">25%</button>
+            <button type="button" class="quick-btn sell-btn" data-percent="50">50%</button>
+            <button type="button" class="quick-btn sell-btn" data-percent="100">100%</button>
+          </div>
+          <div id="sell-preview" class="preview" style="display: none;">
+            <span id="sell-expected">--</span>
+          </div>
+          <div id="error-sell" class="error"></div>
+        </div>
+      </form>
+
+      <!-- Quick Order Buttons (visible when token loaded) -->
+      <div id="quick-order-row" class="quick-order-row" style="display: none;">
+        <button type="button" id="btn-quick-stop-loss" class="quick-order-btn stop-loss">Stop Loss</button>
+        <button type="button" id="btn-quick-orders" class="quick-order-btn orders-link">Orders</button>
+      </div>
+
+      <!-- NO WALLET MODAL -->
+      <div id="no-wallet-modal" class="modal" style="display: none;">
+        <div class="modal-backdrop" id="no-wallet-backdrop"></div>
+        <div class="modal-content">
+          <h3>⚠️ No Wallet</h3>
+          <p id="no-wallet-message">You don't have a wallet for this chain.</p>
+          <p>Would you like to add a <strong id="no-wallet-type">--</strong> wallet?</p>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="btn-no-wallet-cancel">Cancel</button>
+            <button type="button" class="btn-primary" id="btn-no-wallet-confirm">Add Wallet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGE WALLETS -->
+    <div id="screen-manage" class="screen">
+      <div class="screen-header">
+        <button id="btn-back-manage" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h2>Wallets</h2>
+      </div>
+
+      <div class="wallets-list">
+        <div id="wallets-container"></div>
+      </div>
+
+      <!-- AUTHORIZE WALLET INLINE FORM -->
+      <div id="wallet-auth-form" class="modal-form" style="display: none;">
+        <h3>Authorize Wallet for Orders</h3>
+        <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 12px;">Enter your wallet password to enable one-click order creation.</p>
+        <div class="input-group">
+          <input type="password" id="wallet-auth-password" placeholder=" " required>
+          <label>Wallet Password</label>
+          <div class="input-line"></div>
+        </div>
+        <div id="wallet-auth-error" class="error"></div>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-auth" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-confirm-auth" class="btn-primary">Authorize</button>
+        </div>
+      </div>
+
+      <button id="btn-add-wallet" class="btn-primary compact">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add Wallet</span>
+      </button>
+
+      <!-- WALLET TYPE SELECTION -->
+      <div id="wallet-type-selection" class="modal-form" style="display: none;">
+        <h3>Select Wallet Type</h3>
+        <div class="wallet-type-btns">
+          <button type="button" class="wallet-type-btn" data-type="EVM">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>EVM</span>
+            <small>ETH, BASE, ARB, AVAX, POLY, BSC</small>
+          </button>
+          <button type="button" class="wallet-type-btn" data-type="SOLANA">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 12h8M12 8v8"/>
+            </svg>
+            <span>SOLANA</span>
+            <small>Solana Network</small>
+          </button>
+        </div>
+        <button type="button" id="btn-cancel-type" class="btn-secondary full-width">Cancel</button>
+      </div>
+
+      <!-- WALLET ACTION SELECTION (Generate vs Import) -->
+      <div id="wallet-action-selection" class="modal-form" style="display: none;">
+        <h3>Add <span id="selected-wallet-type">EVM</span> Wallet</h3>
+        <div class="wallet-action-btns">
+          <button type="button" class="wallet-action-btn" data-action="generate">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            <span>Generate New</span>
+            <small>Create a fresh wallet</small>
+          </button>
+          <button type="button" class="wallet-action-btn" data-action="import">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            <span>Import Existing</span>
+            <small>Use private key</small>
+          </button>
+        </div>
+        <button type="button" id="btn-back-action" class="btn-secondary full-width">Back</button>
+      </div>
+
+      <!-- IMPORT WALLET FORM -->
+      <form id="form-add-wallet" class="modal-form" style="display: none;">
+        <h3>Import <span id="import-wallet-type">EVM</span> Wallet</h3>
+        <div class="input-group">
+          <input type="text" id="add-wallet-name" placeholder=" " required>
+          <label>Wallet Name</label>
+          <div class="input-line"></div>
+        </div>
+        <div class="input-group">
+          <textarea id="add-wallet-privkey" placeholder=" " required></textarea>
+          <label>Private Key</label>
+          <div class="input-line"></div>
+        </div>
+        <div class="input-group">
+          <input type="text" id="add-wallet-address" placeholder=" " required>
+          <label>Wallet Address</label>
+          <div class="input-line"></div>
+        </div>
+        <input type="hidden" id="add-wallet-type" value="EVM">
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-add" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Import</button>
+        </div>
+        <div id="error-add-wallet" class="error"></div>
+      </form>
+
+      <!-- GENERATE WALLET FORM -->
+      <form id="form-generate-wallet" class="modal-form" style="display: none;">
+        <h3>Generate <span id="generate-wallet-type">EVM</span> Wallet</h3>
+        <div class="input-group">
+          <input type="text" id="generate-wallet-name" placeholder=" " required>
+          <label>Wallet Name</label>
+          <div class="input-line"></div>
+        </div>
+        <input type="hidden" id="generate-wallet-type-input" value="EVM">
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-generate" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Generate</button>
+        </div>
+        <div id="error-generate-wallet" class="error"></div>
+      </form>
+
+      <!-- GENERATED KEY DISPLAY -->
+      <div id="generated-key-display" class="modal-form" style="display: none;">
+        <h3>🔑 Wallet Generated!</h3>
+        <div class="warning-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>SAVE THIS KEY NOW! It won't be shown again.</span>
+        </div>
+        <div class="key-display">
+          <label>Address</label>
+          <div class="key-value" id="generated-address">--</div>
+        </div>
+        <div class="key-display">
+          <label>Private Key</label>
+          <div class="key-value secret" id="generated-private-key">--</div>
+          <button type="button" id="btn-copy-key" class="btn-icon" title="Copy">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" id="btn-close-generated" class="btn-primary full-width">I've Saved My Key</button>
+      </div>
+
+      <!-- EDIT WALLET FORM -->
+      <form id="form-edit-wallet" class="modal-form" style="display: none;">
+        <h3>Edit Wallet</h3>
+        <div class="input-group">
+          <input type="text" id="edit-wallet-name" placeholder=" " required>
+          <label>Name</label>
+          <div class="input-line"></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-edit" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save</button>
+        </div>
+        <div id="error-edit-wallet" class="error"></div>
+      </form>
+
+      <!-- AUTHENTICATION MODAL FOR PRIVATE KEY -->
+      <div id="auth-key-modal" class="modal" style="display: none;">
+        <div class="modal-backdrop" id="auth-key-backdrop"></div>
+        <form id="form-auth-key" class="modal-content">
+          <h3>🔐 Authenticate</h3>
+          <p>Enter your password to view private key for <strong id="auth-key-wallet-name">Wallet</strong></p>
+          <div class="input-group">
+            <input type="password" id="auth-key-password" placeholder=" " required autocomplete="current-password">
+            <label>Password</label>
+            <div class="input-line"></div>
+          </div>
+          <div class="input-group" id="auth-key-2fa-group" style="display: none;">
+            <input type="text" id="auth-key-2fa" placeholder=" " maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+            <label>2FA Code</label>
+            <div class="input-line"></div>
+          </div>
+          <div id="error-auth-key" class="error"></div>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="btn-auth-key-cancel">Cancel</button>
+            <button type="submit" class="btn-primary">Authenticate</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- DISPLAY PRIVATE KEY MODAL -->
+      <div id="display-key-modal" class="modal" style="display: none;">
+        <div class="modal-backdrop" id="display-key-backdrop"></div>
+        <div class="modal-content">
+          <h3>🔑 Private Key</h3>
+          <p class="key-modal-wallet"><strong id="display-key-wallet-name">Wallet</strong></p>
+          <div class="warning-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>NEVER share this key! Auto-hides in 60 seconds.</span>
+          </div>
+          <div class="key-display">
+            <div class="key-value secret" id="display-private-key">--</div>
+            <button type="button" id="btn-copy-display-key" class="btn-icon" title="Copy">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="btn-primary full-width" id="btn-close-display-key">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div id="screen-portfolio" class="screen">
+      <div class="screen-header">
+        <button id="btn-back-portfolio" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h2>Portfolio</h2>
+      </div>
+
+      <!-- Portfolio Tabs -->
+      <div class="portfolio-tabs">
+        <button class="portfolio-tab active" data-tab="holdings">Holdings</button>
+        <button class="portfolio-tab" data-tab="history">History</button>
+      </div>
+
+      <!-- Holdings Tab Content -->
+      <div id="tab-holdings" class="tab-content active">
+        <!-- Portfolio Filters -->
+        <div class="portfolio-filters">
+          <div class="select-wrapper compact">
+            <select id="portfolio-chain" class="compact-select">
+              <option value="">All Chains</option>
+              <option value="ethereum">ETH</option>
+              <option value="base">BASE</option>
+              <option value="arbitrum">ARB</option>
+              <option value="polygon">POLY</option>
+              <option value="avalanche">AVAX</option>
+              <option value="bsc">BSC</option>
+              <option value="solana">SOL</option>
+            </select>
+            <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <input type="text" id="portfolio-search" class="compact-input" placeholder="Search...">
+        </div>
+
+        <!-- Portfolio Summary -->
+        <div class="portfolio-summary">
+          <span id="portfolio-count">0 tokens</span>
+          <button id="btn-refresh-portfolio" class="icon-only-btn small" title="Refresh">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          </button>
+        </div>
+
+        <!-- Portfolio List -->
+        <div id="portfolio-list" class="portfolio-list">
+          <div class="portfolio-loading">Loading...</div>
+        </div>
+
+        <!-- Load More -->
+        <button id="btn-load-more" class="btn-secondary compact" style="display: none;">
+          Load More
+        </button>
+      </div>
+
+      <!-- History Tab Content -->
+      <div id="tab-history" class="tab-content">
+        <!-- History Filters -->
+        <div class="portfolio-filters history-filters">
+          <div class="select-wrapper compact">
+            <select id="history-chain" class="compact-select">
+              <option value="">All Chains</option>
+              <option value="ethereum">ETH</option>
+              <option value="base">BASE</option>
+              <option value="arbitrum">ARB</option>
+              <option value="polygon">POLY</option>
+              <option value="avalanche">AVAX</option>
+              <option value="bsc">BSC</option>
+              <option value="solana">SOL</option>
+            </select>
+            <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <div class="select-wrapper compact">
+            <select id="history-type" class="compact-select">
+              <option value="">All Types</option>
+              <option value="buy">Buys</option>
+              <option value="sell">Sells</option>
+            </select>
+            <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <button id="btn-export-pdf" class="btn-export-pdf" title="Export PDF Report">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Export PDF
+          </button>
+        </div>
+
+        <!-- History Summary -->
+        <div class="portfolio-summary">
+          <span id="history-count">0 transactions</span>
+          <button id="btn-refresh-history" class="icon-only-btn small" title="Refresh">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          </button>
+          <button id="btn-clear-history" class="btn-danger small" title="Clear all history" style="display: none;">
+            Clear
+          </button>
+        </div>
+
+        <!-- History List -->
+        <div id="history-list" class="portfolio-list">
+          <div class="portfolio-loading">Loading...</div>
+        </div>
+
+        <!-- Load More History -->
+        <button id="btn-load-more-history" class="btn-secondary compact" style="display: none;">
+          Load More
+        </button>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="screen-settings" class="screen">
+      <div class="screen-header">
+        <button id="btn-back-settings" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h2>Settings</h2>
+      </div>
+
+      <div class="settings-content">
+        <div class="settings-group">
+          <h4>Trading Defaults</h4>
+          <div class="setting-row">
+            <label>Default Buy</label>
+            <input type="number" id="setting-buy-amount" placeholder="0.1" step="0.001">
+          </div>
+          <div class="setting-row">
+            <label>Slippage %</label>
+            <input type="number" id="setting-slippage" placeholder="1" step="0.1">
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h4>Buy Buttons (8 values)</h4>
+          <div class="amounts-grid">
+            <input type="number" id="setting-buy-btn-1" placeholder="0.1" step="0.01">
+            <input type="number" id="setting-buy-btn-2" placeholder="0.5" step="0.01">
+            <input type="number" id="setting-buy-btn-3" placeholder="1" step="0.01">
+            <input type="number" id="setting-buy-btn-4" placeholder="2" step="0.01">
+            <input type="number" id="setting-buy-btn-5" placeholder="3" step="0.01">
+            <input type="number" id="setting-buy-btn-6" placeholder="4" step="0.01">
+            <input type="number" id="setting-buy-btn-7" placeholder="5" step="0.01">
+            <input type="number" id="setting-buy-btn-8" placeholder="6" step="0.01">
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h4>Sell Buttons (4 values %)</h4>
+          <div class="amounts-grid four">
+            <input type="number" id="setting-sell-btn-1" placeholder="10" step="1" min="1" max="100">
+            <input type="number" id="setting-sell-btn-2" placeholder="25" step="1" min="1" max="100">
+            <input type="number" id="setting-sell-btn-3" placeholder="50" step="1" min="1" max="100">
+            <input type="number" id="setting-sell-btn-4" placeholder="100" step="1" min="1" max="100">
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h4>Panel</h4>
+          <div class="setting-row">
+            <label>Transparency</label>
+            <input type="number" id="setting-panel-transparency" placeholder="100" min="20" max="100" step="5">
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h4>Trading</h4>
+          <div class="setting-row checkbox-row">
+            <label for="setting-approve-after-buy">Approve after buy</label>
+            <input type="checkbox" id="setting-approve-after-buy">
+          </div>
+          <p class="setting-hint">Pre-approve tokens for selling immediately after purchase. Saves time when selling later.</p>
+        </div>
+
+        <div class="settings-group">
+          <h4>Security</h4>
+          <div id="twofa-status" class="twofa-status"></div>
+          <button id="btn-setup-2fa" class="btn-secondary compact" style="display: none;">Enable 2FA</button>
+          <button id="btn-disable-2fa" class="btn-secondary compact" style="display: none;">Disable 2FA</button>
+        </div>
+
+        <!-- Admin Section (only visible for admins) -->
+        <div id="admin-settings-section" class="settings-group" style="display: none;">
+          <h4>⚡ Admin Panel</h4>
+          <button id="btn-open-admin" class="btn-primary compact">
+            <span>Open Admin Panel</span>
+          </button>
+        </div>
+
+        <button id="btn-save-settings" class="btn-primary">
+          <span>Save Settings</span>
+        </button>
+        <div id="error-settings" class="error"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="screen-profile" class="screen">
+      <div class="screen-header">
+        <button id="btn-back-profile" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h2>Profile</h2>
+      </div>
+
+      <div class="profile-content">
+        <!-- User Info Section -->
+        <div class="profile-section">
+          <div class="profile-avatar">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div class="profile-info">
+            <span class="profile-username" id="profile-username">-</span>
+            <span class="profile-email" id="profile-email">-</span>
+            <span class="profile-auth-method" id="profile-auth-method">-</span>
+          </div>
+        </div>
+
+        <!-- Trading Stats Section -->
+        <div class="profile-section">
+          <h3 class="section-title">Trading Statistics</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Total Trades</span>
+              <span class="stat-value" id="profile-total-trades">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total Volume</span>
+              <span class="stat-value" id="profile-total-volume">$0.00</span>
+            </div>
+            <div class="stat-card fees-card">
+              <span class="stat-label">Fees Pending</span>
+              <span class="stat-value" id="profile-pending-fees">$0.00</span>
+              <button id="btn-pay-fees" class="btn-pay-fees" style="display: none;" title="Pay pending fees">
+                Pay Fees
+              </button>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Member Since</span>
+              <span class="stat-value" id="profile-member-since">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Change Password Section -->
+        <div class="profile-section">
+          <h3 class="section-title">Security</h3>
+          <button id="btn-show-change-password" class="btn-secondary" style="width: 100%;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            Change Password
+          </button>
+
+          <!-- Change Password Form (hidden by default) -->
+          <form id="form-change-password" class="change-password-form" style="display: none;">
+            <div class="input-group compact">
+              <input type="password" id="current-password" placeholder=" " required>
+              <label>Current Password</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="input-group compact">
+              <input type="password" id="new-password" placeholder=" " required>
+              <label>New Password</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="input-group compact">
+              <input type="password" id="confirm-new-password" placeholder=" " required>
+              <label>Confirm New Password</label>
+              <div class="input-line"></div>
+            </div>
+            <p class="password-hint">Min 8 chars with uppercase, lowercase, and number</p>
+            <div class="form-actions compact">
+              <button type="button" id="btn-cancel-change-password" class="btn-secondary compact">Cancel</button>
+              <button type="submit" class="btn-primary compact"><span>Update</span></button>
+            </div>
+            <div id="error-change-password" class="error"></div>
+            <div id="success-change-password" class="success"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="screen-admin" class="screen">
+      <div class="screen-header">
+        <button id="btn-back-admin" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h2>⚡ Admin Panel</h2>
+      </div>
+
+      <div class="admin-content">
+        <!-- Stats Section -->
+        <div class="admin-section">
+          <h4>System Stats</h4>
+          <div class="admin-stats" id="admin-stats">
+            <div class="stat-item">
+              <span class="stat-label">Total Trades</span>
+              <span class="stat-value" id="stat-total-trades">-</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Total Volume</span>
+              <span class="stat-value" id="stat-total-volume">-</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Total Fees</span>
+              <span class="stat-value" id="stat-total-fees">-</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Exempt Users</span>
+              <span class="stat-value" id="stat-exempt-users">-</span>
+            </div>
+          </div>
+          <button id="btn-refresh-stats" class="btn-secondary compact">Refresh Stats</button>
+        </div>
+
+        <!-- User Search Section -->
+        <div class="admin-section">
+          <h4>User Management</h4>
+          <div class="search-row">
+            <input type="text" id="admin-user-search" placeholder="Search by email or username">
+            <button id="btn-search-user" class="btn-secondary compact">Search</button>
+          </div>
+          <div id="admin-search-results" class="search-results"></div>
+        </div>
+
+        <!-- User Details (shown after search) -->
+        <div id="admin-user-details" class="admin-section" style="display: none;">
+          <h4>User: <span id="admin-user-email">-</span></h4>
+          <div class="user-info-grid">
+            <div class="info-row">
+              <span>ID:</span>
+              <span id="admin-user-id">-</span>
+            </div>
+            <div class="info-row">
+              <span>Role:</span>
+              <span id="admin-user-role">-</span>
+            </div>
+            <div class="info-row">
+              <span>Fee Exempt:</span>
+              <span id="admin-user-exempt">-</span>
+            </div>
+            <div class="info-row">
+              <span>Custom Fee:</span>
+              <span id="admin-user-fee">-</span>
+            </div>
+            <div class="info-row">
+              <span>Total Trades:</span>
+              <span id="admin-user-trades">-</span>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="admin-actions">
+            <div class="action-row">
+              <label>Set Fee Exempt</label>
+              <div class="action-controls">
+                <select id="admin-exempt-select">
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
+                </select>
+                <input type="text" id="admin-exempt-reason" placeholder="Reason (optional)">
+                <button id="btn-set-exempt" class="btn-secondary compact">Apply</button>
+              </div>
+            </div>
+            
+            <div class="action-row">
+              <label>Custom Fee %</label>
+              <div class="action-controls">
+                <input type="number" id="admin-custom-fee" placeholder="0.2" step="0.01" min="0" max="10">
+                <button id="btn-set-custom-fee" class="btn-secondary compact">Set</button>
+                <button id="btn-reset-fee" class="btn-secondary compact">Reset</button>
+              </div>
+            </div>
+
+            <div class="action-row" id="admin-role-section" style="display: none;">
+              <label>User Role</label>
+              <div class="action-controls">
+                <select id="admin-role-select">
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <button id="btn-set-role" class="btn-secondary compact">Set Role</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exempt Users List -->
+        <div class="admin-section">
+          <h4>Fee Exempt Users</h4>
+          <div id="admin-exempt-list" class="exempt-list">
+            <p class="loading">Loading...</p>
+          </div>
+        </div>
+
+        <div id="error-admin" class="error"></div>
+      </div>
+    </div>
+
+    <!-- GAS SETTINGS -->
+    <div id="screen-gas" class="screen">
+      <div class="screen-header">
+        <button id="btn-back-gas" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h2>Gas Settings</h2>
+      </div>
+
+      <div class="gas-content">
+        <p class="gas-description">Configure gas settings for each chain. Use multiplier for dynamic gas or set custom values.</p>
+
+        <!-- Ethereum -->
+        <div class="gas-chain-card" data-chain="ethereum">
+          <div class="gas-chain-header">
+            <span class="gas-chain-name">Ethereum</span>
+            <span class="gas-chain-type eip1559">EIP-1559</span>
+          </div>
+          <div class="gas-mode-toggle">
+            <button class="gas-mode-btn active" data-mode="multiplier">Multiplier</button>
+            <button class="gas-mode-btn" data-mode="custom">Custom</button>
+          </div>
+          <div class="gas-multiplier-section">
+            <label>Gas Multiplier</label>
+            <div class="multiplier-input-row">
+              <input type="number" class="gas-multiplier" value="1.1" min="0.5" max="10" step="0.1">
+              <span class="multiplier-label">x</span>
+            </div>
+            <p class="gas-hint">Current gas × multiplier</p>
+          </div>
+          <div class="gas-custom-section" style="display: none;">
+            <div class="custom-gas-row">
+              <label>Max Fee (Gwei)</label>
+              <input type="number" class="gas-max-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <div class="custom-gas-row">
+              <label>Priority Fee (Gwei)</label>
+              <input type="number" class="gas-priority-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <p class="gas-hint">Leave empty to use chain defaults</p>
+          </div>
+        </div>
+
+        <!-- Base -->
+        <div class="gas-chain-card" data-chain="base">
+          <div class="gas-chain-header">
+            <span class="gas-chain-name">Base</span>
+            <span class="gas-chain-type eip1559">EIP-1559</span>
+          </div>
+          <div class="gas-mode-toggle">
+            <button class="gas-mode-btn active" data-mode="multiplier">Multiplier</button>
+            <button class="gas-mode-btn" data-mode="custom">Custom</button>
+          </div>
+          <div class="gas-multiplier-section">
+            <label>Gas Multiplier</label>
+            <div class="multiplier-input-row">
+              <input type="number" class="gas-multiplier" value="1.1" min="0.5" max="10" step="0.1">
+              <span class="multiplier-label">x</span>
+            </div>
+            <p class="gas-hint">Current gas × multiplier</p>
+          </div>
+          <div class="gas-custom-section" style="display: none;">
+            <div class="custom-gas-row">
+              <label>Max Fee (Gwei)</label>
+              <input type="number" class="gas-max-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <div class="custom-gas-row">
+              <label>Priority Fee (Gwei)</label>
+              <input type="number" class="gas-priority-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <p class="gas-hint">Leave empty to use chain defaults</p>
+          </div>
+        </div>
+
+        <!-- Arbitrum -->
+        <div class="gas-chain-card" data-chain="arbitrum">
+          <div class="gas-chain-header">
+            <span class="gas-chain-name">Arbitrum</span>
+            <span class="gas-chain-type eip1559">EIP-1559</span>
+          </div>
+          <div class="gas-mode-toggle">
+            <button class="gas-mode-btn active" data-mode="multiplier">Multiplier</button>
+            <button class="gas-mode-btn" data-mode="custom">Custom</button>
+          </div>
+          <div class="gas-multiplier-section">
+            <label>Gas Multiplier</label>
+            <div class="multiplier-input-row">
+              <input type="number" class="gas-multiplier" value="1.1" min="0.5" max="10" step="0.1">
+              <span class="multiplier-label">x</span>
+            </div>
+            <p class="gas-hint">Current gas × multiplier</p>
+          </div>
+          <div class="gas-custom-section" style="display: none;">
+            <div class="custom-gas-row">
+              <label>Max Fee (Gwei)</label>
+              <input type="number" class="gas-max-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <div class="custom-gas-row">
+              <label>Priority Fee (Gwei)</label>
+              <input type="number" class="gas-priority-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <p class="gas-hint">Leave empty to use chain defaults</p>
+          </div>
+        </div>
+
+        <!-- Polygon -->
+        <div class="gas-chain-card" data-chain="polygon">
+          <div class="gas-chain-header">
+            <span class="gas-chain-name">Polygon</span>
+            <span class="gas-chain-type eip1559">EIP-1559</span>
+          </div>
+          <div class="gas-mode-toggle">
+            <button class="gas-mode-btn active" data-mode="multiplier">Multiplier</button>
+            <button class="gas-mode-btn" data-mode="custom">Custom</button>
+          </div>
+          <div class="gas-multiplier-section">
+            <label>Gas Multiplier</label>
+            <div class="multiplier-input-row">
+              <input type="number" class="gas-multiplier" value="1.1" min="0.5" max="10" step="0.1">
+              <span class="multiplier-label">x</span>
+            </div>
+            <p class="gas-hint">Current gas × multiplier</p>
+          </div>
+          <div class="gas-custom-section" style="display: none;">
+            <div class="custom-gas-row">
+              <label>Max Fee (Gwei)</label>
+              <input type="number" class="gas-max-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <div class="custom-gas-row">
+              <label>Priority Fee (Gwei)</label>
+              <input type="number" class="gas-priority-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <p class="gas-hint">Leave empty to use chain defaults</p>
+          </div>
+        </div>
+
+        <!-- Avalanche -->
+        <div class="gas-chain-card" data-chain="avalanche">
+          <div class="gas-chain-header">
+            <span class="gas-chain-name">Avalanche</span>
+            <span class="gas-chain-type eip1559">EIP-1559</span>
+          </div>
+          <div class="gas-mode-toggle">
+            <button class="gas-mode-btn active" data-mode="multiplier">Multiplier</button>
+            <button class="gas-mode-btn" data-mode="custom">Custom</button>
+          </div>
+          <div class="gas-multiplier-section">
+            <label>Gas Multiplier</label>
+            <div class="multiplier-input-row">
+              <input type="number" class="gas-multiplier" value="1.1" min="0.5" max="10" step="0.1">
+              <span class="multiplier-label">x</span>
+            </div>
+            <p class="gas-hint">Current gas × multiplier</p>
+          </div>
+          <div class="gas-custom-section" style="display: none;">
+            <div class="custom-gas-row">
+              <label>Max Fee (Gwei)</label>
+              <input type="number" class="gas-max-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <div class="custom-gas-row">
+              <label>Priority Fee (Gwei)</label>
+              <input type="number" class="gas-priority-fee" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <p class="gas-hint">Leave empty to use chain defaults</p>
+          </div>
+        </div>
+
+        <!-- BSC (Legacy) -->
+        <div class="gas-chain-card" data-chain="bsc">
+          <div class="gas-chain-header">
+            <span class="gas-chain-name">BSC</span>
+            <span class="gas-chain-type legacy">Legacy</span>
+          </div>
+          <div class="gas-mode-toggle">
+            <button class="gas-mode-btn active" data-mode="multiplier">Multiplier</button>
+            <button class="gas-mode-btn" data-mode="custom">Custom</button>
+          </div>
+          <div class="gas-multiplier-section">
+            <label>Gas Multiplier</label>
+            <div class="multiplier-input-row">
+              <input type="number" class="gas-multiplier" value="1.1" min="0.5" max="10" step="0.1">
+              <span class="multiplier-label">x</span>
+            </div>
+            <p class="gas-hint">Current gas × multiplier</p>
+          </div>
+          <div class="gas-custom-section" style="display: none;">
+            <div class="custom-gas-row">
+              <label>Gas Price (Gwei)</label>
+              <input type="number" class="gas-price-legacy" placeholder="Auto" min="0" step="0.1">
+            </div>
+            <p class="gas-hint">Leave empty to use chain defaults</p>
+          </div>
+        </div>
+
+        <!-- Solana (Priority Fee) -->
+        <div class="gas-chain-card" data-chain="solana">
+          <div class="gas-chain-header">
+            <span class="gas-chain-name">Solana</span>
+            <span class="gas-chain-type solana">Priority Fee</span>
+          </div>
+          <div class="gas-mode-toggle">
+            <button class="gas-mode-btn active" data-mode="multiplier">Multiplier</button>
+            <button class="gas-mode-btn" data-mode="custom">Custom</button>
+          </div>
+          <div class="gas-multiplier-section">
+            <label>Priority Fee Multiplier</label>
+            <div class="multiplier-input-row">
+              <input type="number" class="gas-multiplier" value="1.0" min="0.5" max="100" step="0.5">
+              <span class="multiplier-label">x</span>
+            </div>
+            <p class="gas-hint">Base: 0.0001 SOL × multiplier</p>
+          </div>
+          <div class="gas-custom-section" style="display: none;">
+            <div class="custom-gas-row">
+              <label>Priority Fee (SOL)</label>
+              <input type="number" class="gas-priority-fee-sol" placeholder="0.0001" min="0" step="0.0001">
+            </div>
+            <p class="gas-hint">Higher fee = faster confirmation</p>
+          </div>
+        </div>
+
+        <button id="btn-save-gas" class="btn-primary">
+          <span>Save Gas Settings</span>
+        </button>
+        <div id="error-gas" class="error"></div>
+      </div>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="modal-confirm" class="modal" style="display: none;">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h3 id="confirm-title"></h3>
+        <p id="confirm-message"></p>
+        <div class="modal-actions">
+          <button id="btn-cancel-confirm" class="btn-secondary">Cancel</button>
+          <button id="btn-confirm" class="btn-primary">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PDF EXPORT MODAL -->
+    <div id="modal-pdf-export" class="modal" style="display: none;">
+      <div class="modal-backdrop" id="pdf-export-backdrop"></div>
+      <div class="modal-content pdf-export-modal">
+        <div class="export-header">
+          <div class="export-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <h3>Export Report</h3>
+            <p class="modal-subtitle">Generate a PDF of your trading activity</p>
+          </div>
+        </div>
+
+        <div class="export-filters">
+          <div class="filter-group full-width">
+            <label>Wallet</label>
+            <div class="select-wrapper">
+              <select id="export-wallet">
+                <option value="">All Wallets</option>
+              </select>
+              <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group">
+              <label>Chain</label>
+              <div class="select-wrapper">
+                <select id="export-chain">
+                  <option value="">All Chains</option>
+                  <option value="ethereum">Ethereum</option>
+                  <option value="base">Base</option>
+                  <option value="arbitrum">Arbitrum</option>
+                  <option value="polygon">Polygon</option>
+                  <option value="avalanche">Avalanche</option>
+                  <option value="bsc">BSC</option>
+                  <option value="solana">Solana</option>
+                </select>
+                <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label>Type</label>
+              <div class="select-wrapper">
+                <select id="export-type">
+                  <option value="">All</option>
+                  <option value="buy">Buys</option>
+                  <option value="sell">Sells</option>
+                </select>
+                <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group full-width">
+            <label>Timeframe</label>
+            <div class="select-wrapper">
+              <select id="export-timeframe">
+                <option value="7">Last 7 days</option>
+                <option value="30" selected>Last 30 days</option>
+                <option value="90">Last 90 days</option>
+                <option value="365">Last year</option>
+                <option value="all">All time</option>
+              </select>
+              <svg class="select-arrow" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="export-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="export-include-chart" checked>
+            <span>Include PnL summary</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="export-include-insights" checked>
+            <span>Include trading insights</span>
+          </label>
+        </div>
+
+        <div id="export-status" class="export-status" style="display: none;">
+          <div class="spinner"></div>
+          <span>Generating report...</span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-cancel-export" class="btn-secondary">Cancel</button>
+          <button id="btn-generate-pdf" class="btn-primary">Generate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS SCREEN -->
+    <div id="screen-orders" class="screen">
+      <div class="screen-header">
+        <button id="btn-back-orders" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h2>Orders</h2>
+        <button id="btn-create-order" class="header-action-btn" title="New Order">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <!-- Order Tabs -->
+      <div class="portfolio-tabs">
+        <button class="portfolio-tab active" data-order-tab="active">Active</button>
+        <button class="portfolio-tab" data-order-tab="history">History</button>
+      </div>
+
+      <!-- Active Orders -->
+      <div id="orders-active-tab" class="tab-content active">
+        <div id="orders-active-list" class="orders-list">
+          <div class="orders-empty">No active orders</div>
+        </div>
+      </div>
+
+      <!-- History Orders -->
+      <div id="orders-history-tab" class="tab-content">
+        <div id="orders-history-list" class="orders-list">
+          <div class="orders-empty">No order history</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE ORDER MODAL -->
+    <div id="modal-create-order" class="modal" style="display: none;">
+      <div class="modal-backdrop" id="create-order-backdrop"></div>
+      <div class="modal-content order-modal">
+        <h3>Create Order</h3>
+
+        <!-- Order Type Selector -->
+        <div class="order-type-selector">
+          <button type="button" class="order-type-btn active" data-order-type="limit_buy">Limit Buy</button>
+          <button type="button" class="order-type-btn" data-order-type="limit_sell">Limit Sell</button>
+          <button type="button" class="order-type-btn" data-order-type="stop_loss">Stop Loss</button>
+        </div>
+
+        <!-- Token Info -->
+        <div class="order-token-info">
+          <span id="order-token-symbol">--</span>
+          <span id="order-token-mcap" class="order-current-price">MCap: $--</span>
+        </div>
+
+        <!-- Sell order balance info (hidden by default) -->
+        <div id="order-sell-info" class="order-sell-info" style="display: none;">
+          <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+            <span style="color: var(--text-muted);">Balance:</span>
+            <span id="order-sell-balance-text" style="color: var(--accent);">-- --</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px;">
+            <span style="color: var(--text-muted);">Value:</span>
+            <span id="order-sell-value-text" style="color: var(--text-secondary);">$--</span>
+          </div>
+        </div>
+
+        <!-- Sell estimation preview -->
+        <div id="order-sell-estimate" style="display: none; background: var(--bg-elevated, #1a1a2e); border: 1px solid var(--border, #2a2a3e); border-radius: 6px; padding: 8px; margin-bottom: 8px; font-size: 11px; color: var(--text-secondary);"></div>
+
+        <!-- Form Fields -->
+        <div class="order-form-fields">
+          <div class="order-field">
+            <label>Target Market Cap ($)</label>
+            <input type="number" id="order-trigger-mcap" placeholder="1000000" step="any" min="0">
+          </div>
+          <div class="order-field">
+            <label id="order-amount-label">Amount (native)</label>
+            <input type="number" id="order-amount" placeholder="0.0" step="any" min="0">
+          </div>
+          <div class="order-field">
+            <label>Slippage (%)</label>
+            <input type="number" id="order-slippage" placeholder="1" value="1" step="0.1" min="0.1" max="50">
+          </div>
+          <div class="order-field">
+            <label>Expires (optional)</label>
+            <select id="order-expires">
+              <option value="">Never</option>
+              <option value="1h">1 Hour</option>
+              <option value="6h">6 Hours</option>
+              <option value="24h">24 Hours</option>
+              <option value="7d">7 Days</option>
+              <option value="30d">30 Days</option>
+            </select>
+          </div>
+          <div id="order-auth-status"></div>
+        </div>
+
+        <div id="order-error" class="error"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-order" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-submit-order" class="btn-primary">Create Order</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- AI Chat Panel (for embedded pages only) -->
+  <div id="ai-panel" class="ai-panel" style="display: none;">
+    <div class="ai-panel-header">
+      <div class="ai-panel-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/><path d="M9 18h6"/></svg>
+        <span>NEXUS AI</span>
+      </div>
+      <div class="ai-panel-actions">
+        <button id="btn-ai-settings" class="ai-panel-btn" title="Change API Key">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button id="btn-ai-close" class="ai-panel-btn" title="Close Panel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- API Key Setup View -->
+    <div id="ai-setup-view" class="ai-view">
+      <div class="ai-setup-content">
+        <div class="ai-setup-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/><path d="M9 18h6"/></svg>
+        </div>
+        <h3>Connect to Grok AI</h3>
+        <p>Get AI-powered token analysis, social media mentions, and market insights.</p>
+        <p class="ai-setup-hint">You'll need a Grok API key from <a href="https://console.x.ai" target="_blank">console.x.ai</a></p>
+        <button id="btn-ai-connect" class="btn-primary">Connect Grok AI</button>
+      </div>
+    </div>
+
+    <!-- API Key Input View -->
+    <div id="ai-apikey-view" class="ai-view" style="display: none;">
+      <div class="ai-setup-content">
+        <h3>Enter Your Grok API Key</h3>
+        <p class="ai-setup-hint">Your API key is stored securely and encrypted.</p>
+        <div class="ai-input-group">
+          <input type="password" id="ai-api-key-input" placeholder="xai-..." class="ai-input">
+          <button id="btn-toggle-key-visibility" class="ai-input-btn" title="Show/Hide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div id="ai-key-error" class="ai-error" style="display: none;"></div>
+        <div class="ai-button-row">
+          <button id="btn-ai-cancel-key" class="btn-secondary">Cancel</button>
+          <button id="btn-ai-save-key" class="btn-primary">Save</button>
+        </div>
+        <button id="btn-ai-remove-key" class="btn-danger-link" style="display: none;">Remove API Key</button>
+      </div>
+    </div>
+
+    <!-- Chat View -->
+    <div id="ai-chat-view" class="ai-view" style="display: none;">
+      <div id="ai-messages" class="ai-messages">
+        <!-- Messages will be inserted here -->
+      </div>
+      <div class="ai-input-area">
+        <textarea id="ai-chat-input" class="ai-chat-input" placeholder="Ask about this token..." rows="2"></textarea>
+        <button id="btn-ai-send" class="ai-send-btn" title="Send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading View -->
+    <div id="ai-loading-view" class="ai-view" style="display: none;">
+      <div class="ai-loading">
+        <div class="ai-loading-spinner"></div>
+        <p>Analyzing token...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/signing.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ethers.umd.min.js"></script>
+  <script src="js/tx-signer.js"></script>
+  <script src="js/dexscreener.js"></script>
+  <script src="js/floating-panel.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/popup-init.js"></script>
+</body>
+</html>

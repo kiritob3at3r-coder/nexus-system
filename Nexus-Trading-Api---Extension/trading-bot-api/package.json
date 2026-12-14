@@ -1,0 +1,44 @@
+{
+  "name": "trading-bot-api",
+  "version": "1.0.0",
+  "description": "Nexus Trading Bot API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "prod": "pm2 start ecosystem.config.js --env production",
+    "prod:stop": "pm2 stop ecosystem.config.js",
+    "prod:restart": "pm2 restart ecosystem.config.js",
+    "prod:logs": "pm2 logs trading-bot-api",
+    "worker": "node src/workers/transactionWorker.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4",
+    "axios": "^1.13.2",
+    "bcryptjs": "^3.0.3",
+    "bs58": "^5.0.0",
+    "bullmq": "^5.34.8",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "ethers": "^6.16.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^7.1.5",
+    "google-auth-library": "^10.5.0",
+    "helmet": "^7.1.0",
+    "ioredis": "^5.6.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.1.1",
+    "node-fetch": "^3.3.2",
+    "pdfkit": "^0.17.2",
+    "qrcode": "^1.5.4",
+    "speakeasy": "^2.0.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

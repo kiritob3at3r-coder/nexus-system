@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00dcff"/>
+      <stop offset="100%" stop-color="#c735bd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="#030508"/>
+
+  <!-- Outer hexagon (gradient border) -->
+  <polygon
+    points="256,72 424,169 424,343 256,440 88,343 88,169"
+    fill="url(#hexGrad)"
+  />
+
+  <!-- Inner hexagon (dark cutout, creating the border effect) -->
+  <polygon
+    points="256,100 400,184 400,328 256,412 112,328 112,184"
+    fill="#030508"
+  />
+
+  <!-- Letter N -->
+  <text
+    x="256" y="296"
+    font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
+    font-size="210"
+    font-weight="700"
+    fill="#00e5ff"
+    text-anchor="middle"
+    dominant-baseline="auto"
+  >N</text>
+</svg>

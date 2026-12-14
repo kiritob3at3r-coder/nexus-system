@@ -1,0 +1,252 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Nexus Ethereum Dashboard — Design Token System
+   Sci-fi terminal aesthetic · Dual dark/light theme
+   All tokens prefixed --nx- to avoid collision with landing page
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Dark theme (default) ─────────────────────────────────────────── */
+[data-theme="dark"] {
+  --nx-bg-base: #0a0e14;
+  --nx-bg-elevated: #11161f;
+  --nx-bg-panel: #161c27;
+  --nx-bg-panel-hover: rgba(255, 255, 255, 0.03);
+
+  --nx-text-primary: #e6edf3;
+  --nx-text-secondary: #9ba3af;
+  --nx-text-muted: #5d6675;
+  --nx-text-faint: #3d4553;
+
+  --nx-border-hairline: #212836;
+  --nx-border-accent: rgba(245, 158, 11, 0.4);
+  --nx-border-subtle: rgba(255, 255, 255, 0.05);
+
+  --nx-accent: #f59e0b;
+  --nx-accent-dim: rgba(245, 158, 11, 0.4);
+  --nx-accent-subtle: rgba(245, 158, 11, 0.1);
+
+  --nx-success: #3fb950;
+  --nx-success-dim: rgba(63, 185, 80, 0.1);
+  --nx-danger: #f85149;
+  --nx-danger-dim: rgba(248, 81, 73, 0.1);
+  --nx-warning: #d29922;
+  --nx-warning-dim: rgba(210, 153, 34, 0.1);
+  --nx-info: #58a6ff;
+  --nx-info-dim: rgba(88, 166, 255, 0.1);
+
+  --nx-chart-bg: #0b0e14;
+  --nx-chart-candle-up: #3fb950;
+  --nx-chart-candle-down: #f85149;
+  --nx-chart-volume-up: rgba(63, 185, 80, 0.3);
+  --nx-chart-volume-down: rgba(248, 81, 73, 0.3);
+  --nx-chart-grid: rgba(255, 255, 255, 0.04);
+  --nx-chart-crosshair: rgba(245, 158, 11, 0.5);
+  --nx-chart-text: #5d6675;
+  --nx-chart-watermark: rgba(245, 158, 11, 0.06);
+
+  --nx-scrollbar-track: rgba(10, 14, 20, 0.6);
+  --nx-scrollbar-thumb: rgba(245, 158, 11, 0.25);
+  --nx-scrollbar-thumb-hover: rgba(245, 158, 11, 0.45);
+
+  --nx-dex-v4: #a78bfa;
+  --nx-dex-v3: #f59e0b;
+  --nx-dex-v2: #5d6675;
+
+  --nx-scanline-opacity: 0.015;
+}
+
+/* ── Light theme ──────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --nx-bg-base: #f6f8fa;
+  --nx-bg-elevated: #ffffff;
+  --nx-bg-panel: #ffffff;
+  --nx-bg-panel-hover: rgba(0, 0, 0, 0.02);
+
+  --nx-text-primary: #1f2328;
+  --nx-text-secondary: #656d76;
+  --nx-text-muted: #8b949e;
+  --nx-text-faint: #b1bac4;
+
+  --nx-border-hairline: #d1d9e0;
+  --nx-border-accent: rgba(180, 83, 9, 0.4);
+  --nx-border-subtle: rgba(0, 0, 0, 0.06);
+
+  --nx-accent: #b45309;
+  --nx-accent-dim: rgba(180, 83, 9, 0.15);
+  --nx-accent-subtle: rgba(180, 83, 9, 0.06);
+
+  --nx-success: #1a7f37;
+  --nx-success-dim: rgba(26, 127, 55, 0.08);
+  --nx-danger: #cf222e;
+  --nx-danger-dim: rgba(207, 34, 46, 0.08);
+  --nx-warning: #9a6700;
+  --nx-warning-dim: rgba(154, 103, 0, 0.08);
+  --nx-info: #0969da;
+  --nx-info-dim: rgba(9, 105, 218, 0.08);
+
+  --nx-chart-bg: #ffffff;
+  --nx-chart-candle-up: #1a7f37;
+  --nx-chart-candle-down: #cf222e;
+  --nx-chart-volume-up: rgba(26, 127, 55, 0.2);
+  --nx-chart-volume-down: rgba(207, 34, 46, 0.2);
+  --nx-chart-grid: rgba(0, 0, 0, 0.05);
+  --nx-chart-crosshair: rgba(180, 83, 9, 0.5);
+  --nx-chart-text: #656d76;
+  --nx-chart-watermark: rgba(180, 83, 9, 0.06);
+
+  --nx-scrollbar-track: rgba(0, 0, 0, 0.04);
+  --nx-scrollbar-thumb: rgba(180, 83, 9, 0.2);
+  --nx-scrollbar-thumb-hover: rgba(180, 83, 9, 0.4);
+
+  --nx-dex-v4: #7c3aed;
+  --nx-dex-v3: #b45309;
+  --nx-dex-v2: #8b949e;
+
+  --nx-scanline-opacity: 0;
+}
+
+/* ── Utility classes (all scoped under [data-theme]) ─────────────── */
+
+/* Panel — replaces glass-card */
+[data-theme] .nx-panel {
+  background: var(--nx-bg-panel);
+  border: 1px solid var(--nx-border-hairline);
+  border-radius: 0.5rem;
+  backdrop-filter: blur(12px);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+[data-theme] .nx-panel:hover {
+  border-color: var(--nx-border-accent);
+}
+
+/* Glass nav — sticky navigation bar */
+[data-theme] .nx-glass-nav {
+  background: color-mix(in srgb, var(--nx-bg-elevated) 85%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--nx-border-hairline);
+}
+
+/* Scrollbar — amber-tinted, replaces cyber-scrollbar */
+[data-theme] .nx-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[data-theme] .nx-scrollbar::-webkit-scrollbar-track {
+  background: var(--nx-scrollbar-track);
+  border-radius: 3px;
+}
+[data-theme] .nx-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--nx-scrollbar-thumb);
+  border-radius: 3px;
+}
+[data-theme] .nx-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--nx-scrollbar-thumb-hover);
+}
+[data-theme] .nx-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+[data-theme] .nx-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--nx-scrollbar-thumb) var(--nx-scrollbar-track);
+}
+
+/* Focus ring — keyboard-accessible accent ring */
+[data-theme] .nx-focus:focus-visible {
+  outline: 2px solid var(--nx-accent);
+  outline-offset: 2px;
+}
+[data-theme] .nx-focus:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Badge — small label styling */
+[data-theme] .nx-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Scanline overlay — dark theme only */
+[data-theme="dark"] .nx-scanline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(245, 158, 11, var(--nx-scanline-opacity)) 2px,
+    rgba(245, 158, 11, var(--nx-scanline-opacity)) 4px
+  );
+  z-index: 1;
+}
+
+/* Transition — applies only to color properties (no layout shift) */
+[data-theme] .nx-transition {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease,
+              box-shadow 150ms ease, opacity 150ms ease;
+}
+
+/* ── Animations ──────────────────────────────────────────────────── */
+
+@keyframes nx-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes nx-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes nx-entry-glow {
+  0% { background-color: var(--nx-accent-dim); }
+  100% { background-color: transparent; }
+}
+
+@keyframes nx-value-flash {
+  0% { background-color: var(--nx-accent-subtle); }
+  100% { background-color: transparent; }
+}
+
+[data-theme] .nx-animate-pulse {
+  animation: nx-pulse 2s ease infinite;
+}
+[data-theme] .nx-animate-blink {
+  animation: nx-blink 1s step-end infinite;
+}
+[data-theme] .nx-animate-entry-glow {
+  animation: nx-entry-glow 1.5s ease-out forwards;
+}
+[data-theme] .nx-animate-value-flash {
+  animation: nx-value-flash 0.6s ease-out forwards;
+}
+
+/* ── Accessibility: Reduced motion ───────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme] .nx-animate-pulse,
+  [data-theme] .nx-animate-blink,
+  [data-theme] .nx-animate-entry-glow,
+  [data-theme] .nx-animate-value-flash {
+    animation: none !important;
+  }
+  [data-theme] .nx-transition {
+    transition: none !important;
+  }
+}
+
+/* ── Typography helpers ──────────────────────────────────────────── */
+[data-theme] .nx-heading {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[data-theme] .nx-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}

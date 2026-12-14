@@ -1,0 +1,1 @@
+chrome.runtime.onInstalled.addListener(()=>{}),chrome.runtime.onMessage.addListener((e,r,n)=>{if("getCurrentTabUrl"===e.action)return chrome.tabs.query({active:!0,currentWindow:!0},e=>{e&&e[0]?n({url:e[0].url}):n({url:null})}),!0});

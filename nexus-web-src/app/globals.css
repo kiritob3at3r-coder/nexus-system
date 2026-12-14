@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './ethereum/ethereum.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.08 0.02 280);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.12 0.025 280);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.1 0.02 280);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.75 0.2 200);
+  --primary-foreground: oklch(0.08 0.02 280);
+  --secondary: oklch(0.7 0.18 320);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.18 0.03 280);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.7 0.18 320);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.25 0.05 280);
+  --input: oklch(0.15 0.03 280);
+  --ring: oklch(0.75 0.2 200);
+  --chart-1: oklch(0.75 0.2 200);
+  --chart-2: oklch(0.7 0.18 320);
+  --chart-3: oklch(0.65 0.15 250);
+  --chart-4: oklch(0.8 0.15 180);
+  --chart-5: oklch(0.6 0.2 340);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.1 0.02 280);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.75 0.2 200);
+  --sidebar-primary-foreground: oklch(0.08 0.02 280);
+  --sidebar-accent: oklch(0.18 0.03 280);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.25 0.05 280);
+  --sidebar-ring: oklch(0.75 0.2 200);
+  
+  /* Cyberpunk custom colors */
+  --neon-cyan: oklch(0.8 0.18 200);
+  --neon-magenta: oklch(0.7 0.22 320);
+  --glass: oklch(0.15 0.03 280 / 0.6);
+  --glass-border: oklch(0.4 0.1 280 / 0.3);
+}
+
+.dark {
+  --background: oklch(0.08 0.02 280);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.12 0.025 280);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.1 0.02 280);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.75 0.2 200);
+  --primary-foreground: oklch(0.08 0.02 280);
+  --secondary: oklch(0.7 0.18 320);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.18 0.03 280);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.7 0.18 320);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.25 0.05 280);
+  --input: oklch(0.15 0.03 280);
+  --ring: oklch(0.75 0.2 200);
+  --chart-1: oklch(0.75 0.2 200);
+  --chart-2: oklch(0.7 0.18 320);
+  --chart-3: oklch(0.65 0.15 250);
+  --chart-4: oklch(0.8 0.15 180);
+  --chart-5: oklch(0.6 0.2 340);
+  --sidebar: oklch(0.1 0.02 280);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.75 0.2 200);
+  --sidebar-primary-foreground: oklch(0.08 0.02 280);
+  --sidebar-accent: oklch(0.18 0.03 280);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.25 0.05 280);
+  --sidebar-ring: oklch(0.75 0.2 200);
+}
+
+@theme inline {
+  --font-sans: var(--font-rajdhani), 'Rajdhani', system-ui, sans-serif;
+  --font-mono: var(--font-orbitron), 'Orbitron', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme inline {
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(15, 15, 35, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(100, 200, 255, 0.15);
+  }
+  
+  .glass-card {
+    background: linear-gradient(135deg, rgba(20, 20, 50, 0.8) 0%, rgba(10, 10, 30, 0.6) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(100, 200, 255, 0.2);
+  }
+  
+  .neon-glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 220, 255, 0.4), 0 0 40px rgba(0, 220, 255, 0.2);
+  }
+  
+  .neon-glow-magenta {
+    box-shadow: 0 0 20px rgba(255, 0, 200, 0.4), 0 0 40px rgba(255, 0, 200, 0.2);
+  }
+  
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 220, 255, 0.8), 0 0 20px rgba(0, 220, 255, 0.5);
+  }
+  
+  .text-glow-magenta {
+    text-shadow: 0 0 10px rgba(255, 0, 200, 0.8), 0 0 20px rgba(255, 0, 200, 0.5);
+  }
+  
+  .cyber-grid {
+    background-image:
+      linear-gradient(rgba(0, 220, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 220, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .cyber-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+  .cyber-scrollbar::-webkit-scrollbar-track { background: rgba(15, 15, 35, 0.4); border-radius: 3px; }
+  .cyber-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 220, 255, 0.25); border-radius: 3px; }
+  .cyber-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0, 220, 255, 0.45); }
+  .cyber-scrollbar::-webkit-scrollbar-corner { background: transparent; }
+  .cyber-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(0, 220, 255, 0.25) rgba(15, 15, 35, 0.4); }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    filter: blur(80px);
+  }
+  50% {
+    opacity: 0.6;
+    filter: blur(100px);
+  }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  50% { box-shadow: 0 0 12px 4px rgba(16, 185, 129, 0.3); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Ethereum dashboard — override fonts to Inter / JetBrains Mono */
+.eth-fonts .font-sans,
+.eth-fonts .font-mono,
+.eth-fonts {
+  font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+}
+.eth-fonts .font-mono {
+  font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace;
+}
